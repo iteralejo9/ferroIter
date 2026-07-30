@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>FerroIter | Sistema de Gestión para Ferretería</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #1c1917; color: #f2ede6; margin: 0; padding: 24px; }
+  h1 { color: #e8791a; }
+  h2 { margin-top: 0; }
+  .panel { background: #262220; border: 1px solid #3a342f; border-radius: 8px; padding: 18px; margin-bottom: 20px; max-width: 750px; }
+  input, select { background: #1c1917; border: 1px solid #3a342f; color: #f2ede6; padding: 8px; border-radius: 4px; margin: 4px 0; width: 100%; box-sizing: border-box; }
+  .form-row { display: flex; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+  .form-row > div { flex: 1; min-width: 150px; }
+  label { font-size: 13px; color: #a89f92; }
+  button { background: #e8791a; border: none; color: #1c1917; font-weight: bold; padding: 9px 16px; border-radius: 4px; cursor: pointer; margin-top: 8px; }
+  button:hover { background: #b85e12; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #3a342f; font-size: 14px; }
+  #msg, #msg-inventario { padding: 8px; border-radius: 4px; margin-top: 10px; display: none; }
+  .ok { background: rgba(76,175,125,0.15); color: #4caf7d; display: block !important; }
+  .error { background: rgba(217,83,79,0.15); color: #d9534f; display: block !important; }
+  select#filtro-categoria { width: auto; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<h1>FerroIter</h1>
+<p style="color:#a89f92;">Sistema de gestión para ferretería</p>
+
+<div class="panel">
+  <h2>Registrar nuevo producto</h2>
+  <div class="form-row">
+    <div>
+      <label>Nombre</label>
+      <input type="text" id="p-nombre" placeholder="Ej: Destornillador plano" />
+    </div>
+    <div>
+      <label>Categoría</label>
+      <select id="p-categoria">
+        <option value="Herramientas">Herramientas</option>
+        <option value="Pintura">Pintura</option>
+        <option value="Plomería">Plomería</option>
+        <option value="Eléctrico">Eléctrico</option>
+        <option value="Construcción">Construcción</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-row">
+    <div>
+      <label>Precio ($)</label>
+      <input type="number" id="p-precio" step="0.01" placeholder="0.00" />
+    </div>
+    <div>
+      <label>Stock inicial</label>
+      <input type="number" id="p-stock" placeholder="0" />
+    </div>
+  </div>
+  <button id="btn-agregar-producto">+ Agregar producto</button>
+  <div id="msg-inventario"></div>
+</div>
+
+<div class="panel">
+  <h2>Inventario</h2>
+  <label>Filtrar por categoría:</label><br/>
+  <select id="filtro-categoria">
+    <option value="todas">Todas las categorías</option>
+    <option value="Herramientas">Herramientas</option>
+    <option value="Pintura">Pintura</option>
+    <option value="Plomería">Plomería</option>
+    <option value="Eléctrico">Eléctrico</option>
+    <option value="Construcción">Construcción</option>
+  </select>
+  <table id="tabla-inventario">
+    <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="panel">
+  <h2>Registrar venta</h2>
+  <label>Producto:</label><br/>
+  <select id="sel-producto"></select><br/>
+  <label>Cantidad:</label><br/>
+  <input type="number" id="cantidad" value="1" min="1" /><br/>
+  <button id="btn-vender">Vender</button>
+  <div id="msg"></div>
+</div>
+
+<script src="src/logic.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
